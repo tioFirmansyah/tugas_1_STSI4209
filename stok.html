@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stok Bahan Ajar - Sistem Bahan Ajar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <script src="js/data.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <nav class="menu">
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="stok.html">Informasi Bahan Ajar</a></li>
+                <li><a href="tracking.html">Tracking Pengiriman</a></li>
+                <li><a href="laporan.html">Laporan</a></li>
+                <li><a href="histori.html">Histori Transaksi Bahan Ajar</a></li>
+            </ul>
+            <button id="logoutBtn">Logout</button>
+        </nav>
+        <div class="dashboard-container">
+            <div class="greeting" id="greeting"></div>
+            <h2>Informasi Stok Bahan Ajar</h2>
+            <button id="addRow">Tambah Baris Stok</button>
+            <div class="table-wrapper">
+                <table id="stokTable">
+                    <thead>
+                        <tr>
+                            <th>Kode Lokasi</th>
+                            <th>Kode Barang</th>
+                            <th>Nama Barang</th>
+                            <th>Jenis Barang</th>
+                            <th>Edisi</th>
+                            <th>Stok</th>
+                            <th>Cover</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stokBody">
+                        <!-- Data will be populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Logout Confirmation -->
+    <div id="logoutModal" class="popup">
+        <span class="close">&times;</span>
+        <h3>Konfirmasi Logout</h3>
+        <p>Apakah Anda yakin ingin logout?</p>
+        <button id="confirmLogout">Ya</button>
+        <button id="cancelLogout">Tidak</button>
+    </div>
+
+    <!-- Modal for Delete Confirmation -->
+    <div id="deleteModal" class="popup">
+        <span class="close">&times;</span>
+        <h3>Konfirmasi Hapus</h3>
+        <p>Apakah Anda yakin ingin menghapus data ini?</p>
+        <button id="confirmDelete">Ya</button>
+        <button id="cancelDelete">Tidak</button>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/stok.js"></script>
+</body>
+</html>

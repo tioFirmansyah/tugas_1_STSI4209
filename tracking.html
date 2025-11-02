@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking Pengiriman - Sistem Bahan Ajar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <script src="js/data.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <nav class="menu">
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="stok.html">Informasi Bahan Ajar</a></li>
+                <li><a href="tracking.html">Tracking Pengiriman</a></li>
+                <li><a href="laporan.html">Laporan</a></li>
+                <li><a href="histori.html">Histori Transaksi Bahan Ajar</a></li>
+            </ul>
+            <button id="logoutBtn">Logout</button>
+        </nav>
+        <div class="dashboard-container">
+            <div class="greeting" id="greeting"></div>
+            <h2>Tracking Pengiriman</h2>
+            <form id="trackingForm">
+                <input type="text" id="nomorDO" placeholder="Nomor Delivery Order" required>
+                <button type="submit">Cari</button>
+            </form>
+            <div id="trackingResult" style="display: none;">
+                <h3>Detail Pengiriman</h3>
+                <p><strong>Nama Mahasiswa:</strong> <span id="nama"></span></p>
+                <p><strong>Status Pengiriman:</strong> <span id="status"></span></p>
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <p><strong>Ekspedisi:</strong> <span id="ekspedisi"></span></p>
+                <p><strong>Tanggal Kirim:</strong> <span id="tanggalKirim"></span></p>
+                <p><strong>Jenis Paket:</strong> <span id="paket"></span></p>
+                <p><strong>Total Pembayaran:</strong> <span id="total"></span></p>
+                <h4>Status Pengiriman</h4>
+                <div class="tracking-timeline" id="trackingTimeline">
+                    <!-- Timeline akan diisi oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- Empty state for tracking -->
+            <div id="trackingEmpty" class="empty-state" style="display: none;">
+                <div class="empty-state-icon">📦</div>
+                <h3>Belum Ada Data Tracking</h3>
+                <p>Masukkan nomor Delivery Order yang valid untuk melihat status pengiriman Anda.</p>
+                <div class="empty-state-tip">
+                    <strong>Tip:</strong> Pastikan nomor DO yang Anda masukkan sudah benar dan lengkap.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Not Found -->
+    <div id="notFoundModal" class="popup">
+        <span class="close">&times;</span>
+        <h3>Nomor DO Tidak Ditemukan</h3>
+        <p>Silakan periksa kembali nomor Delivery Order Anda.</p>
+    </div>
+
+    <!-- Modal for Logout Confirmation -->
+    <div id="logoutModal" class="popup">
+        <span class="close">&times;</span>
+        <h3>Konfirmasi Logout</h3>
+        <p>Apakah Anda yakin ingin logout?</p>
+        <button id="confirmLogout">Ya</button>
+        <button id="cancelLogout">Tidak</button>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/tracking.js"></script>
+</body>
+</html>
